@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wilmac IT Solutions — Harare's Tech Store</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+html,body{margin:0;padding:0;overflow-x:hidden;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0a2a5e;--blue-dark:#061a3d;--blue-mid:#1a4a8a;
+  --accent:#00b4d8;--red:#c0392b;
+  --text:#1a1a1a;--text-light:#555;--text-muted:#888;
+  --bg:#fff;--bg-light:#f6f8fc;--bg-card:#f0f4fa;
+  --border:#e0e8f0;--radius:12px;
+}
+body{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+/* TOPBAR */
+.topbar{background:#061a3d;color:#fff;font-size:11.5px;padding:7px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.topbar-center{flex:1;text-align:center}
+.topbar-right{flex-shrink:0;display:flex;align-items:center;gap:10px}
+
+/* HEADER */
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px}
+.header-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:46px;height:46px;background:linear-gradient(135deg,#0a2a5e,#1a4a8a);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;flex-shrink:0;letter-spacing:-0.04em}
+.logo-text{font-size:15px;font-weight:700;color:var(--blue-dark);line-height:1.2}
+.logo-text span{display:block;font-size:10.5px;font-weight:400;color:var(--text-muted)}
+nav{display:flex;align-items:center;gap:2px;margin:0 10px;flex-shrink:0}
+.nav-link{padding:7px 12px;font-size:13px;font-weight:500;color:var(--text);border-radius:6px;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.nav-link:hover{background:var(--bg-light)}
+.search-bar{flex:1;position:relative;max-width:400px}
+.search-bar input{width:100%;padding:8px 38px 8px 15px;border:1.5px solid var(--border);border-radius:22px;font-size:13px;font-family:inherit;outline:none;transition:.2s}
+.search-bar input:focus{border-color:var(--blue)}
+.search-bar button{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);font-size:14px;cursor:pointer}
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0}
+.header-btn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;padding:6px 8px;border-radius:6px;transition:.2s;background:none;border:none}
+.header-btn:hover{background:var(--bg-light)}
+.cart-count{background:#00b4d8;color:#fff;border-radius:50%;width:17px;height:17px;font-size:9.5px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.wa-nav-btn{display:flex;align-items:center;gap:5px;background:rgba(37,211,102,0.1);border:1.5px solid rgba(37,211,102,0.3);color:#1a8a3a;padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:600;transition:.2s}
+.wa-nav-btn:hover{background:rgba(37,211,102,0.18)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;top:0;left:0;width:280px;height:100vh;background:#fff;z-index:200;padding:24px 20px;box-shadow:4px 0 20px rgba(0,0,0,.15);transform:translateX(-100%);transition:.3s;overflow-y:auto}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer}
+.mobile-nav a{display:block;padding:12px 0;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--border);color:var(--text)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150}
+.overlay.open{display:block}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center;background:linear-gradient(140deg,#020d1f 0%,#061a3d 15%,#0a3a7a 35%,#0077b6 52%,#0a3a7a 70%,#061a3d 85%,#020d1f 100%)}
+.hero::after{content:'';position:absolute;top:-150px;right:-80px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,216,.22) 0%,transparent 68%);pointer-events:none}
+.hero-inner{max-width:1320px;margin:0 auto;padding:56px 40px;display:flex;align-items:center;width:100%;gap:40px;position:relative;z-index:2}
+.hero-text{flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:5px 14px;margin-bottom:20px}
+.hero-badge .dot{width:7px;height:7px;background:#00c851;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,200,81,.5)}50%{box-shadow:0 0 0 6px rgba(0,200,81,0)}}
+.hero-badge span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.hero-text h1{font-size:clamp(24px,4vw,58px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.hero-text h1 em{font-style:normal;color:#00b4d8}
+.hero-text .hero-body{font-size:13.5px;color:rgba(255,255,255,.9);margin-bottom:26px;max-width:420px;line-height:1.65}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);color:#fff;padding:11px 28px;border-radius:4px;font-size:13.5px;font-weight:700;border:2px solid rgba(255,255,255,.85);transition:.2s;cursor:pointer;backdrop-filter:blur(4px)}
+.btn-primary:hover{background:rgba(255,255,255,.30)}
+.btn-primary-solid{display:inline-flex;align-items:center;gap:8px;background:var(--blue-dark);color:#fff;padding:11px 28px;border-radius:4px;font-size:13.5px;font-weight:700;border:2px solid var(--blue-dark);transition:.2s;cursor:pointer}
+.btn-primary-solid:hover{background:var(--blue-mid)}
+.hero-img{flex:1;max-width:500px;display:flex;justify-content:flex-end;align-items:center}
+.hero-img img{width:100%;max-height:380px;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* TRUST BAR */
+.trust-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-light);padding:18px 24px}
+.trust-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:9px;color:var(--text-light);font-size:12.5px;font-weight:500;white-space:nowrap}
+.trust-item i{color:var(--blue-mid);font-size:14px}
+
+/* SECTIONS */
+.section{padding:52px 24px;width:100%;box-sizing:border-box}
+.section-inner{max-width:1320px;margin:0 auto}
+.section-title{font-size:21px;font-weight:700;margin-bottom:26px}
+.cat-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.cat-section-header h2{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.cat-section-header h2 i{color:var(--blue-dark);font-size:18px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px}
+.view-all{font-size:13px;font-weight:600;color:var(--blue-dark);border:1.5px solid var(--blue-dark);padding:6px 15px;border-radius:20px;transition:.2s;white-space:nowrap;cursor:pointer}
+.view-all:hover{background:var(--blue-dark);color:#fff}
+
+/* CATEGORY NAV */
+.cat-nav-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:2px solid var(--border);border-radius:30px;font-size:13px;font-weight:600;background:#fff;color:var(--text);cursor:pointer;transition:.22s;white-space:nowrap}
+.cat-nav-btn i{font-size:13px;color:var(--blue-mid)}
+.cat-nav-btn:hover{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+.cat-nav-btn:hover i{color:#fff}
+
+/* PRODUCT CARDS */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .2s;position:relative}
+.product-card:hover{border-color:#bbb;box-shadow:0 6px 20px rgba(0,0,0,.10);transform:translateY(-2px)}
+.product-img{background:#f8f8f8;border-bottom:1px solid #f0f0f0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:16px}
+.product-img img{width:100%;height:100%;object-fit:contain;transition:.3s}
+.product-card:hover .product-img img{transform:scale(1.04)}
+.product-badge{position:absolute;top:9px;left:9px;background:var(--blue-dark);color:#fff;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:20px;z-index:2}
+.product-badge.sale{background:#c0392b}
+.product-badge.new{background:#0a7a38}
+.wishlist-btn{position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-muted);transition:.2s;z-index:2}
+.wishlist-btn:hover,.wishlist-btn.active{color:#e74c3c;border-color:#e74c3c}
+.product-info{padding:13px}
+.product-name{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.4;color:var(--text)}
+.product-spec{font-size:11.5px;color:var(--text-muted);margin-bottom:7px;line-height:1.5}
+.product-stars{display:flex;align-items:center;gap:4px;margin-bottom:9px}
+.stars{color:#f5a623;font-size:11.5px}
+.review-count{font-size:10.5px;color:var(--text-muted)}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.product-price{font-size:14.5px;font-weight:700;color:var(--text)}
+.old-price{font-size:11.5px;color:var(--text-muted);text-decoration:line-through;font-weight:400;margin-left:4px}
+.btn-cart{border:1.5px solid var(--text);background:#fff;padding:6px 13px;border-radius:18px;font-size:12px;font-weight:600;transition:.2s;white-space:nowrap}
+.btn-cart:hover{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+
+/* STATS BANNER */
+.stats-banner{background:var(--bg-light);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px 24px}
+.stats-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center}
+.stat-num{font-size:clamp(28px,3.5vw,44px);font-weight:800;color:var(--blue-dark);letter-spacing:-.03em}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:12.5px;color:var(--text-muted);margin-top:5px;font-weight:500}
+
+/* SERVICES SECTION */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.2s;border:1.5px solid var(--border);background:#fff}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.service-top{padding:26px;background:var(--bg-card)}
+.svc-ico{width:48px;height:48px;border-radius:10px;background:#dbeafe;border:1px solid rgba(10,42,94,.12);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--blue-dark);margin-bottom:16px}
+.service-top h3{font-size:15px;font-weight:700;margin-bottom:7px;color:var(--blue-dark)}
+.service-top p{font-size:12.5px;color:var(--text-muted);line-height:1.65}
+
+/* DEAL BANNER */
+.blue-banner{background:var(--blue-dark);border-radius:var(--radius);padding:52px;display:flex;align-items:center;gap:48px;overflow:hidden;position:relative}
+.blue-banner-text{flex:1;position:relative;z-index:1}
+.blue-banner-text h2{font-size:clamp(22px,2.8vw,40px);font-weight:800;color:#fff;margin-bottom:10px;line-height:1.2}
+.blue-banner-text p{font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.7;max-width:380px}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;color:#fff;padding:11px 26px;border-radius:38px;font-size:13.5px;font-weight:600;margin-top:22px;transition:.2s;background:none;cursor:pointer}
+.btn-outline:hover{background:#fff;color:var(--blue-dark)}
+.blue-banner-img{flex:1;max-width:380px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.blue-banner-img img{width:100%;max-height:260px;object-fit:contain;filter:drop-shadow(0 12px 40px rgba(0,0,0,.5))}
+
+/* DELIVERY BAND */
+.delivery-band{background:var(--accent);padding:clamp(40px,5vw,72px) 24px}
+.delivery-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.delivery-text h2{font-size:clamp(22px,3vw,38px);font-weight:800;color:#fff;margin-bottom:8px;line-height:1.1}
+.delivery-text p{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.65}
+.btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue-dark);padding:13px 28px;border-radius:var(--radius);font-size:14px;font-weight:700;border:none;cursor:pointer;transition:.2s}
+.btn-white:hover{background:rgba(255,255,255,.92);transform:translateY(-1px)}
+
+/* ABOUT */
+.about-section{background:var(--bg-light);padding:72px 24px}
+.about-inner{max-width:1320px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue-mid);background:#dbeafe;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.about-heading{font-size:clamp(24px,3vw,40px);font-weight:800;color:var(--blue-dark);line-height:1.2;margin-bottom:18px}
+.about-heading span{color:var(--accent)}
+.about-lead{font-size:14.5px;color:var(--text-light);line-height:1.8;margin-bottom:14px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;margin-top:28px}
+.about-stat{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px 20px;text-align:center}
+.about-stat-num{font-size:26px;font-weight:800;color:var(--blue-dark);line-height:1}
+.about-stat-num sup{font-size:14px;vertical-align:super}
+.about-stat-label{font-size:11.5px;color:var(--text-muted);margin-top:5px;font-weight:500}
+.about-pillars{display:flex;flex-direction:column;gap:14px}
+.about-pillar{display:flex;align-items:flex-start;gap:16px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px 20px;transition:.2s}
+.about-pillar:hover{border-color:var(--blue-mid);box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.about-pillar-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.about-pillar h4{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--blue-dark)}
+.about-pillar p{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;transition:.2s}
+.review-card:hover{border-color:#bbb;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.review-stars{color:#f5a623;font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.review-text{font-size:13px;color:var(--text-light);line-height:1.75;margin-bottom:18px}
+.reviewer{display:flex;align-items:center;gap:12px}
+.reviewer-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.reviewer-name{font-size:13px;font-weight:600;color:var(--text)}
+.reviewer-loc{font-size:11px;color:var(--text-muted);margin-top:1px}
+.review-verified{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:#0a7a38;margin-top:5px}
+
+/* FAQ */
+.faq-section{background:var(--bg-light);padding:72px 24px}
+.faq-inner{max-width:860px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:40px}
+.faq-header h2{font-size:clamp(22px,3vw,36px);font-weight:800;color:var(--blue-dark);margin-bottom:10px}
+.faq-header p{font-size:13.5px;color:var(--text-muted)}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.faq-item{background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.faq-item.open{border-color:var(--blue-mid);box-shadow:0 4px 18px rgba(10,42,94,.09)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:12px;user-select:none}
+.faq-question-text{font-size:14px;font-weight:600;color:var(--blue-dark);line-height:1.4}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:var(--bg-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .25s;font-size:12px;color:var(--blue-mid)}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--blue-dark);color:#fff}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-answer-inner{padding:0 22px 18px;font-size:13.5px;color:var(--text-light);line-height:1.8}
+.faq-item.open .faq-answer{max-height:400px}
+.faq-cta{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.faq-cta-text h4{font-size:16px;font-weight:700;color:var(--blue-dark);margin-bottom:5px}
+.faq-cta-text p{font-size:13px;color:var(--text-muted)}
+.faq-cta-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 24px;border-radius:30px;font-size:13.5px;font-weight:700;border:none;cursor:pointer;white-space:nowrap;transition:.2s;flex-shrink:0}
+.faq-cta-btn:hover{background:#1db954;transform:scale(1.03)}
+
+/* LOCATION */
+.location-section{background:#fff;padding:72px 24px}
+.location-inner{max-width:1320px;margin:0 auto}
+.location-header{text-align:center;margin-bottom:44px}
+.location-header h2{font-size:clamp(22px,3vw,36px);font-weight:800;color:var(--blue-dark);margin-bottom:10px}
+.location-header p{font-size:14px;color:var(--text-muted);max-width:500px;margin:0 auto}
+.location-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start}
+.location-map-wrap{border-radius:16px;overflow:hidden;border:1.5px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.08);background:var(--bg-card);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.location-map-wrap i{font-size:44px;color:var(--accent)}
+.map-label{font-size:14px;font-weight:600;color:var(--text-light);text-align:center}
+.map-sub{font-size:12px;color:var(--text-muted)}
+.btn-dark-outline{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--blue-dark);color:var(--blue-dark);padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;transition:.2s;margin-top:8px}
+.btn-dark-outline:hover{background:var(--blue-dark);color:#fff}
+.location-details{display:flex;flex-direction:column;gap:13px}
+.location-card{background:var(--bg-light);border:1.5px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;gap:16px;align-items:flex-start;transition:.2s}
+.location-card:hover{border-color:var(--blue-mid);background:#fff}
+.location-card-icon{width:40px;height:40px;border-radius:10px;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0}
+.location-card h4{font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px}
+.location-card p,.location-card a{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+.location-card a{color:var(--blue-mid);font-weight:600}
+.location-card a:hover{text-decoration:underline}
+.wa-cta-block{background:#fff;border:1.5px solid rgba(37,211,102,.3);border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:14px;margin-top:6px}
+.wa-cta-icon{width:44px;height:44px;border-radius:11px;background:rgba(37,211,102,.1);display:flex;align-items:center;justify-content:center;font-size:22px;color:#25d366;flex-shrink:0}
+.wa-cta-text strong{display:block;font-size:14px;font-weight:700;color:var(--text)}
+.wa-cta-text span{font-size:12px;color:var(--text-muted)}
+.wa-cta-btn{margin-left:auto;background:#25d366;color:#fff;padding:9px 18px;border-radius:22px;font-size:13px;font-weight:700;flex-shrink:0;border:none;cursor:pointer;transition:.2s;white-space:nowrap}
+.wa-cta-btn:hover{background:#1db954}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid var(--border);padding:52px 24px 0}
+.footer-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
+.footer-brand p{font-size:12.5px;color:var(--text-muted);line-height:1.7;max-width:250px;margin-top:11px}
+.footer-payments{margin-top:22px}
+.footer-payments h5{font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.pay-icons{display:flex;flex-wrap:wrap;gap:7px}
+.pay-badge{border:1.5px solid var(--border);border-radius:6px;padding:4px 9px;font-size:10.5px;font-weight:700;background:#fff;color:var(--text)}
+.footer-col h4{font-size:13px;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:12.5px;color:var(--text-muted);transition:.2s}
+.footer-col a:hover{color:var(--blue-dark)}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1320px;margin:0 auto}
+.footer-copy{font-size:11.5px;color:var(--text-muted)}
+.footer-links{display:flex;gap:18px}
+.footer-links a{font-size:11.5px;color:var(--text-muted);transition:.2s}
+.footer-links a:hover{color:var(--blue-dark)}
+
+/* CART DRAWER */
+.cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:#fff;z-index:300;box-shadow:-4px 0 30px rgba(0,0,0,.15);transition:.35s;display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.cart-header h3 i{color:var(--accent)}
+.cart-close{background:none;border:none;font-size:19px;cursor:pointer;color:var(--text-muted)}
+.cart-items{flex:1;overflow-y:auto;padding:18px 22px}
+.cart-empty{text-align:center;padding:56px 0;color:var(--text-muted)}
+.cart-empty i{font-size:44px;margin-bottom:14px;display:block;color:var(--border)}
+.cart-item{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:65px;height:65px;border-radius:8px;object-fit:contain;background:#f8f8f8;border:1px solid var(--border);flex-shrink:0;padding:4px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.cart-item-price{font-size:13.5px;font-weight:700;margin-top:5px;color:var(--blue-dark)}
+.cart-item-remove{background:none;border:none;color:var(--text-muted);font-size:12.5px;cursor:pointer;padding:4px;flex-shrink:0}
+.cart-item-remove:hover{color:var(--red)}
+.qty-ctrl{display:flex;align-items:center;gap:7px;margin-top:7px}
+.qty-btn{width:24px;height:24px;border:1.5px solid var(--border);border-radius:6px;background:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.qty-btn:hover{border-color:var(--text)}
+.qty-num{font-size:12.5px;font-weight:600;min-width:18px;text-align:center}
+.cart-footer{padding:18px 22px;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px}
+.btn-checkout{width:100%;padding:13px;background:var(--blue-dark);color:#fff;border:none;border-radius:28px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.btn-checkout:hover{background:var(--blue-mid)}
+
+/* PDP */
+.pdp-page{position:fixed;inset:0;background:#fff;z-index:500;overflow-y:auto;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.pdp-page.open{transform:translateY(0)}
+.pdp-topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border);padding:0 22px;height:58px;display:flex;align-items:center;gap:14px}
+.pdp-back{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--blue-dark);background:none;border:1.5px solid var(--blue-dark);cursor:pointer;padding:7px 15px;border-radius:22px;transition:.2s}
+.pdp-back:hover{background:var(--blue-dark);color:#fff}
+.pdp-breadcrumb{font-size:12.5px;color:var(--text-muted)}
+.pdp-inner{max-width:1320px;margin:0 auto;padding:36px 22px 72px}
+.pdp-main{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:56px}
+.pdp-main-img{background:#f8f8f8;border:1.5px solid var(--border);border-radius:14px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px;margin-bottom:14px}
+.pdp-main-img img{width:100%;height:100%;object-fit:contain}
+.pdp-badge{display:inline-block;background:var(--blue-dark);color:#fff;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:11px;margin-bottom:11px}
+.pdp-name{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:11px;color:var(--text)}
+.pdp-stars-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;color:var(--text-muted)}
+.pdp-price-row{display:flex;align-items:baseline;gap:11px;margin-bottom:7px;flex-wrap:wrap}
+.pdp-price{font-size:33px;font-weight:800;color:var(--text)}
+.pdp-old-price{font-size:16px;color:var(--text-muted);text-decoration:line-through;font-weight:400}
+.pdp-monthly{font-size:12.5px;color:var(--text-muted);margin-bottom:18px}
+.pdp-desc{font-size:13.5px;color:var(--text-light);line-height:1.75;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.pdp-label{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:9px}
+.pdp-stock-note{font-size:12.5px;color:var(--red);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.pdp-qty-row{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.pdp-qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;overflow:hidden}
+.pdp-qty-ctrl .qty-btn{width:38px;height:38px;border:none;background:#fff;font-size:17px}
+.pdp-qty-ctrl .qty-num{font-size:14.5px;font-weight:700;min-width:34px;text-align:center;border-left:1px solid var(--border);border-right:1px solid var(--border);height:38px;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.pdp-btns{display:flex;gap:11px;margin-bottom:26px}
+.pdp-btn-buy{flex:1;padding:14px;background:var(--blue-dark);color:#fff;border:none;border-radius:28px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.2s}
+.pdp-btn-buy:hover{background:var(--blue-mid)}
+.pdp-btn-cart{flex:1;padding:14px;background:#fff;color:var(--text);border:1.5px solid var(--border);border-radius:28px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.2s}
+.pdp-btn-cart:hover{border-color:var(--text)}
+.pdp-delivery{background:var(--bg-light);border-radius:13px;padding:18px}
+.pdp-delivery-item{display:flex;align-items:flex-start;gap:13px;padding:11px 0;border-bottom:1px solid var(--border)}
+.pdp-delivery-item:last-child{border:none;padding-bottom:0}
+.pdp-delivery-item i{color:var(--accent);margin-top:2px;font-size:15px;width:18px;flex-shrink:0}
+.pdp-delivery-item h5{font-size:13px;font-weight:700;margin-bottom:2px;color:var(--text)}
+.pdp-delivery-item p{font-size:12px;color:var(--text-muted);line-height:1.5}
+.pdp-related h3{font-size:19px;font-weight:700;margin-bottom:22px;border-top:1px solid var(--border);padding-top:44px;color:var(--text)}
+.pdp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+/* TOAST */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--blue-dark);color:#fff;padding:12px 22px;border-radius:28px;font-size:13px;font-weight:600;z-index:999;transition:.35s;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:26px;right:26px;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:400;transition:.2s}
+.wa-float:hover{transform:scale(1.1)}
+
+/* SEARCH RESULTS */
+#section-all{display:none}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr 1fr}
+  .pdp-related-grid{grid-template-columns:repeat(3,1fr)}
+  .about-grid{gap:36px}
+  .location-grid{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  nav,.search-bar{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:block}
+  .hero-inner{flex-direction:column;padding:36px 20px 40px;gap:24px;text-align:center}
+  .hero-text .hero-body{max-width:100%}
+  .hero-actions{justify-content:center}
+  .hero-img{max-width:320px;justify-content:center}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .trust-inner{gap:14px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .blue-banner{flex-direction:column;padding:32px 22px}
+  .delivery-inner{flex-direction:column;text-align:center}
+  .about-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .faq-cta{flex-direction:column;text-align:center}
+  .faq-cta-btn{width:100%;justify-content:center}
+}
+@media(max-width:520px){
+  .section{padding:28px 14px}
+  .about-section,.location-section,.faq-section{padding:40px 14px}
+  header{padding:0 14px}
+  .products-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .cart-drawer{width:100vw}
+  footer{padding:36px 14px 0}
+  .footer-inner{grid-template-columns:1fr;gap:22px}
+  .pdp-main{grid-template-columns:1fr}
+  .pdp-related-grid{grid-template-columns:1fr 1fr}
+  .pdp-btns{flex-direction:column}
+  .stats-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:6px"><i class="fa-brands fa-whatsapp"></i> +263 77 299 3273</div>
+  <div class="topbar-center">Quality Tech at Honest Prices &nbsp;|&nbsp; Margolis Plaza, Harare</div>
+  <div class="topbar-right" style="font-size:11.5px;color:rgba(255,255,255,.7)">Harare, Zimbabwe</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></div>
+    <a href="#" class="logo">
+      <div class="logo-icon">WIT</div>
+      <div class="logo-text">Wilmac IT Solutions<span>Harare's Tech Experts</span></div>
+    </a>
+    <nav>
+      <a href="#section-laptops" class="nav-link"><i class="fa fa-laptop" style="font-size:11px"></i> Laptops</a>
+      <a href="#section-desktops" class="nav-link"><i class="fa fa-desktop" style="font-size:11px"></i> Desktops</a>
+      <a href="#section-accessories" class="nav-link"><i class="fa fa-headphones" style="font-size:11px"></i> Accessories</a>
+      <a href="#services" class="nav-link"><i class="fa fa-wrench" style="font-size:11px"></i> Services</a>
+      <a href="#about" class="nav-link"><i class="fa fa-info-circle" style="font-size:11px"></i> About</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search products…" id="searchInput" onkeyup="handleSearch(event)"/>
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="toggleCart()">
+        <i class="fa fa-shopping-cart"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="https://wa.me/263772993273" target="_blank" class="wa-nav-btn"><i class="fa-brands fa-whatsapp"></i> Chat</a>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="overlay" id="overlay" onclick="closeMob()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMob()"><i class="fa fa-times"></i></button>
+  <div class="logo" style="margin-bottom:22px">
+    <div class="logo-icon" style="width:38px;height:38px;font-size:11px">WIT</div>
+    <div class="logo-text" style="font-size:13.5px">Wilmac IT Solutions</div>
+  </div>
+  <a href="#section-laptops" onclick="closeMob()">Laptops</a>
+  <a href="#section-hp" onclick="closeMob()">HP Laptops</a>
+  <a href="#section-dell" onclick="closeMob()">Dell Laptops</a>
+  <a href="#section-lenovo" onclick="closeMob()">Lenovo</a>
+  <a href="#section-desktops" onclick="closeMob()">Desktops & All-in-Ones</a>
+  <a href="#section-accessories" onclick="closeMob()">Accessories</a>
+  <a href="#services" onclick="closeMob()">Our Services</a>
+  <a href="#about" onclick="closeMob()">About Us</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/263772993273" target="_blank" style="color:#25d366;font-weight:700"><i class="fa-brands fa-whatsapp" style="margin-right:8px"></i>WhatsApp Us</a>
+</div>
+
+<!-- HERO — same image as New Level Unlocked -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><div class="dot"></div><span>Open Now · Margolis Plaza, Harare</span></div>
+      <h1>Your One-Stop<br/><em>IT Solutions</em> Hub</h1>
+      <p class="hero-body">Laptops, desktops, software, repairs, maintenance and accessories — all under one roof. Trusted by Harare businesses and students for quality tech at fair prices.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToId('section-laptops')"><i class="fa fa-laptop"></i> &nbsp;Browse Laptops</button>
+        <a href="https://wa.me/263772993273?text=Hello!%20I%20want%20to%20browse%20products." target="_blank" class="btn-primary" style="background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.7);color:#fff"><i class="fa-brands fa-whatsapp"></i> &nbsp;WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <!-- Using same hero image from NLU site -->
+      <img src="bgxx-removebg-preview.png" alt="Wilmac IT Solutions" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><i class="fa fa-location-dot"></i> Margolis Plaza, Harare</div>
+    <div class="trust-item"><i class="fa fa-shield-halved"></i> Warranty on all products</div>
+    <div class="trust-item"><i class="fa fa-screwdriver-wrench"></i> Repairs & Maintenance</div>
+    <div class="trust-item"><i class="fa fa-headset"></i> WhatsApp support</div>
+    <div class="trust-item"><i class="fa fa-lock"></i> Secure EcoCash & Visa</div>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<section class="section" style="padding:24px;border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="cat-nav-btn" onclick="scrollToId('section-laptops')"><i class="fa fa-laptop"></i> All Laptops</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-hp')"><i class="fa fa-computer"></i> HP</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-dell')"><i class="fa fa-computer"></i> Dell</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-lenovo')"><i class="fa fa-computer"></i> Lenovo</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-desktops')"><i class="fa fa-desktop"></i> Desktops & AIO</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-accessories')"><i class="fa fa-headphones"></i> Accessories</button>
+      <button class="cat-nav-btn" onclick="scrollToId('services')"><i class="fa fa-wrench"></i> Services</button>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH RESULTS -->
+<section class="section" id="section-all" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-search"></i> Search Results</h2>
+      <span class="view-all" onclick="clearSearch()">Clear Search</span>
+    </div>
+    <div class="products-grid" id="allGrid"></div>
+  </div>
+</section>
+
+<!-- ALL LAPTOPS -->
+<section class="section" id="section-laptops">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> All Laptops</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20need%20help%20choosing%20a%20laptop." target="_blank" class="view-all">Get Help Choosing</a>
+    </div>
+    <div class="products-grid" id="allLaptopsGrid"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-card"><div class="stat-num">1000<span>+</span></div><div class="stat-label">Happy customers</div></div>
+    <div class="stat-card"><div class="stat-num">50<span>+</span></div><div class="stat-label">Products available</div></div>
+    <div class="stat-card"><div class="stat-num">6<span>+</span></div><div class="stat-label">Services offered</div></div>
+    <div class="stat-card"><div class="stat-num">5<span>★</span></div><div class="stat-label">Average rating</div></div>
+  </div>
+</div>
+
+<!-- HP LAPTOPS -->
+<section class="section" id="section-hp" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> HP Laptops</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20see%20all%20HP%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="hpGrid"></div>
+  </div>
+</section>
+
+<!-- DELL LAPTOPS -->
+<section class="section" id="section-dell">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> Dell Laptops</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20see%20all%20Dell%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="dellGrid"></div>
+  </div>
+</section>
+
+<!-- DEAL BANNER -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="blue-banner">
+      <div class="blue-banner-text">
+        <div class="eyebrow" style="color:rgba(255,255,255,.6);background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;margin-bottom:16px">Best Deal</div>
+        <h2>Quality Laptops<br/>From $180</h2>
+        <p>Pre-owned and brand new units sourced from trusted suppliers. Every device tested and verified before sale. WhatsApp us to order today.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+          <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20place%20an%20order." target="_blank" class="btn-primary"><i class="fa fa-bolt"></i> &nbsp;Order Now</a>
+          <a href="https://wa.me/263772993273" target="_blank" class="btn-outline"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      <div class="blue-banner-img">
+        <img src="HP 640 840.jpg" alt="HP Laptop Deal" onerror="this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80&auto=format&fit=crop'"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LENOVO LAPTOPS -->
+<section class="section" id="section-lenovo">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> Lenovo Laptops</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20see%20all%20Lenovo%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="lenovoGrid"></div>
+  </div>
+</section>
+
+<!-- DESKTOPS & ALL-IN-ONES -->
+<section class="section" id="section-desktops" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-desktop"></i> Desktops &amp; All-in-Ones</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20see%20desktops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="desktopsGrid"></div>
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section class="section" id="section-accessories">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-headphones"></i> Accessories &amp; More</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20see%20accessories." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="accessoriesGrid"></div>
+  </div>
+</section>
+
+<!-- DELIVERY BAND -->
+<div class="delivery-band">
+  <div class="delivery-inner">
+    <div class="delivery-text">
+      <h2>Come Visit Us in Harare</h2>
+      <p>We're located at Margolis Plaza, cnr Speke Ave and Harare Street. Only door facing Harare Street, next to the main entrance.</p>
+    </div>
+    <div>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20place%20an%20order." target="_blank" class="btn-white"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-briefcase"></i> Our Services</h2>
+      <a href="https://wa.me/263772993273?text=Hi!%20I%20want%20to%20enquire%20about%20your%20services." target="_blank" class="view-all">Enquire Now</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-top">
+          <div class="svc-ico"><i class="fa fa-laptop"></i></div>
+          <h3>Laptop & Desktop Sales</h3>
+          <p>We stock a wide range of HP, Dell, Lenovo, and other top-brand laptops and desktops — pre-owned, brand new, and refurbished. Every unit is tested and verified before sale. We'll help you find the perfect machine for your budget and needs.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="svc-ico"><i class="fa fa-screwdriver-wrench"></i></div>
+          <h3>Computer Repairs</h3>
+          <p>Is your laptop slow, crashing, or not turning on? Our technicians diagnose and fix hardware and software issues fast. We handle screen replacements, keyboard repairs, motherboard faults, power issues, and more — at fair prices.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="svc-ico"><i class="fa fa-rotate"></i></div>
+          <h3>Maintenance & Servicing</h3>
+          <p>Regular computer maintenance keeps your machine running at peak performance. We offer cleaning, thermal paste replacement, OS optimization, virus removal, and hardware tune-ups for both personal and business computers.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="svc-ico"><i class="fa fa-floppy-disk"></i></div>
+          <h3>Software Installation</h3>
+          <p>We install and configure operating systems (Windows, Linux), antivirus software, productivity suites, design tools, and any other software you need. We also handle OS upgrades and system migrations safely.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="svc-ico"><i class="fa fa-desktop"></i></div>
+          <h3>Desktop & PC Assembly</h3>
+          <p>Need a custom-built desktop PC for gaming, office work, or a server? We assemble desktops to your specifications, source the best components at competitive prices, and deliver a fully tested and configured machine ready to use.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="svc-ico"><i class="fa fa-plug"></i></div>
+          <h3>Accessories &amp; Peripherals</h3>
+          <p>We stock keyboards, mice, monitors, cables, bags, chargers, headphones, and other tech accessories. Everything you need to complete your setup — all available in-store at Margolis Plaza or via WhatsApp order.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-label"><i class="fa fa-info-circle"></i> About Us</div>
+        <h2 class="about-heading">Harare's Trusted <span>IT Solutions</span> Partner</h2>
+        <p class="about-lead">Wilmac IT Solutions is your go-to destination for all things tech in Harare. We specialise in laptop and desktop sales, computer repairs, software installation, maintenance, and accessories — serving individuals and businesses across Zimbabwe.</p>
+        <p class="about-lead">Whether you're a student looking for an affordable laptop, a business needing reliable equipment, or someone with a broken computer — we have you covered. Find us at Margolis Plaza, cnr Speke Ave and Harare Street.</p>
+        <div class="about-stats">
+          <div class="about-stat"><div class="about-stat-num">1000<sup>+</sup></div><div class="about-stat-label">Happy Customers</div></div>
+          <div class="about-stat"><div class="about-stat-num">5<sup>★</sup></div><div class="about-stat-label">Average Rating</div></div>
+          <div class="about-stat"><div class="about-stat-num">6<sup>+</sup></div><div class="about-stat-label">Services Offered</div></div>
+          <div class="about-stat"><div class="about-stat-num">Mon<sup>–Sat</sup></div><div class="about-stat-label">We're Open</div></div>
+        </div>
+        <a href="https://wa.me/263772993273" target="_blank" class="btn-primary-solid"><i class="fa-brands fa-whatsapp"></i> &nbsp;Chat With Us</a>
+      </div>
+      <div class="about-pillars">
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#dbeafe"><i class="fa fa-location-dot" style="color:#0a2a5e"></i></div><div><h4>Based in Harare, Zimbabwe</h4><p>Find us at Margolis Plaza, cnr Speke Ave and Harare Street. Only door facing Harare Street next to the main entrance.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#dcfce7"><i class="fa fa-bolt" style="color:#166534"></i></div><div><h4>Fast Turnaround on Repairs</h4><p>Most repairs completed same day or within 24 hours. We communicate every step via WhatsApp so you're never in the dark.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#fef9c3"><i class="fa fa-shield-halved" style="color:#854d0e"></i></div><div><h4>Warranty & After-Sales Support</h4><p>All products sold come with a warranty. We provide ongoing support and won't leave you stranded after purchase.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#ffe4e6"><i class="fa fa-tag" style="color:#c0392b"></i></div><div><h4>Honest, Fair Pricing</h4><p>No hidden costs, no inflated prices. We give you quality tech at prices that make sense for Zimbabwe.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="section" style="background:var(--bg-light)" id="reviews">
+  <div class="section-inner">
+    <h2 class="section-title">What Customers Say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Bought an HP EliteBook from Wilmac and it's been running perfectly. Great price and the service was fast. They even helped me transfer all my files. Highly recommend!"</div>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:#0a2a5e">T</div><div><div class="reviewer-name">Tafadzwa M.</div><div class="reviewer-loc">Harare, Zimbabwe</div><div class="review-verified"><i class="fa fa-circle-check"></i> Verified Purchase</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"They fixed my Dell laptop that two other shops couldn't. Screen replacement done the same day and the price was very reasonable. These guys know their stuff!"</div>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:#1a4a8a">C</div><div><div class="reviewer-name">Chipo K.</div><div class="reviewer-loc">Harare, Zimbabwe</div><div class="review-verified"><i class="fa fa-circle-check"></i> Verified Purchase</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Got a Lenovo ThinkPad for my studies and it's exactly what I needed. Wilmac IT was honest about what specs I needed and didn't oversell me. Very trustworthy."</div>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:#00b4d8">M</div><div><div class="reviewer-name">Munashe D.</div><div class="reviewer-loc">Harare, Zimbabwe</div><div class="review-verified"><i class="fa fa-circle-check"></i> Verified Purchase</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header"><h2>Frequently Asked Questions</h2><p>Everything you need to know before visiting or ordering.</p></div>
+    <div class="faq-list" id="faqList"></div>
+    <div class="faq-cta">
+      <div class="faq-cta-text"><h4>Still have a question?</h4><p>Our team is available on WhatsApp. We respond fast — usually within minutes.</p></div>
+      <button class="faq-cta-btn" onclick="window.open('https://wa.me/263772993273?text=Hi!%20I%20have%20a%20question.','_blank')"><i class="fa-brands fa-whatsapp"></i> Chat With Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<div class="location-section" id="contact">
+  <div class="location-inner">
+    <div class="location-header"><h2>Find Us in Harare</h2><p>Located at Margolis Plaza, cnr Speke Ave and Harare Street — only door facing Harare Street, next to the main entrance.</p></div>
+    <div class="location-grid">
+      <div class="location-map-wrap">
+        <i class="fa fa-location-dot"></i>
+        <div class="map-label">Margolis Plaza, Harare</div>
+        <div class="map-sub">Cnr Speke Ave & Harare Street</div>
+        <a href="https://maps.google.com/?q=Margolis+Plaza+Harare+Zimbabwe" target="_blank" class="btn-dark-outline">Open in Maps</a>
+      </div>
+      <div class="location-details">
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-location-dot"></i></div><div><h4>Our Location</h4><p>Margolis Plaza, cnr Speke Ave and Harare Street<br/>Only door facing Harare Street, next to the main entrance</p></div></div>
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-phone"></i></div><div><h4>Phone / WhatsApp</h4><a href="https://wa.me/263772993273">+263 77 299 3273</a><p style="margin-top:2px">Fastest way to order or ask questions</p></div></div>
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:wilbertnyatsanza@gmail.com">wilbertnyatsanza@gmail.com</a></div></div>
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-clock"></i></div><div><h4>Business Hours</h4><p>Mon – Fri: 08:00 – 17:00<br/>Saturday: By appointment — WhatsApp us</p></div></div>
+        <div class="wa-cta-block">
+          <div class="wa-cta-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="wa-cta-text"><strong>Chat with us on WhatsApp</strong><span>Fast replies. Order, ask questions, or book a repair.</span></div>
+          <a href="https://wa.me/263772993273?text=Hi!%20I%20would%20like%20to%20enquire." target="_blank"><button class="wa-cta-btn">Chat Now</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="logo">
+        <div class="logo-icon">WIT</div>
+        <div class="logo-text">Wilmac IT Solutions<span>Harare's Tech Experts</span></div>
+      </a>
+      <p>Laptops, desktops, software, repairs, maintenance and accessories. Quality tech at honest prices, right here in Harare.</p>
+      <div class="footer-payments">
+        <h5>Accepted Payments</h5>
+        <div class="pay-icons">
+          <span class="pay-badge">EcoCash</span><span class="pay-badge">Visa</span><span class="pay-badge">MC</span><span class="pay-badge">ZimSwitch</span><span class="pay-badge">Cash</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Products</h4><ul>
+      <li><a href="#section-hp">HP Laptops</a></li>
+      <li><a href="#section-dell">Dell Laptops</a></li>
+      <li><a href="#section-lenovo">Lenovo</a></li>
+      <li><a href="#section-desktops">Desktops & AIO</a></li>
+      <li><a href="#section-accessories">Accessories</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a href="#services">Laptop Sales</a></li>
+      <li><a href="#services">Computer Repairs</a></li>
+      <li><a href="#services">Maintenance</a></li>
+      <li><a href="#services">Software Install</a></li>
+      <li><a href="#services">PC Assembly</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/263772993273">WhatsApp</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    <div class="footer-copy">© 2025 Wilmac IT Solutions · Harare, Zimbabwe. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-cart"></i> Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty"><i class="fa fa-shopping-cart"></i><p style="font-size:14px;font-weight:600;margin-bottom:5px;color:var(--text-light)">Your cart is empty</p><p style="font-size:12.5px">Add products to get started</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-checkout" onclick="checkout()">Order via WhatsApp</button>
+  </div>
+</div>
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- PDP -->
+<div class="pdp-page" id="pdpPage">
+  <div class="pdp-topbar">
+    <button class="pdp-back" onclick="closePDP()"><i class="fa fa-arrow-left"></i> Back</button>
+    <div class="pdp-breadcrumb">Home › <span id="pdpBreadCat"></span> › <span id="pdpBreadName"></span></div>
+  </div>
+  <div class="pdp-inner">
+    <div class="pdp-main">
+      <div>
+        <div class="pdp-main-img"><img id="pdpMainImg" src="" alt=""/></div>
+      </div>
+      <div id="pdpInfo"></div>
+    </div>
+    <div id="pdpRelated"></div>
+  </div>
+</div>
+
+<a href="https://wa.me/263772993273" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+<div class="toast" id="toast"></div>
+
+<script>
+// === PRODUCT IMAGE REFERENCES (reusing NLU images) ===
+const U='https://images.unsplash.com/photo-';
+const imgs={
+  hp1:"HP 640 840.jpg",
+  hp2:"HP 830 G3.jpg",
+  hp3:"HP EliteBook (New Boxed).jpg",
+  hp4:"HP EliteBook 820.jpg",
+  hp5:"HP EliteBook 840 G5 Core i5.jpg",
+  hp6:"HP EliteBook 840 G5.jpg",
+  hp7:"HP ProBook 11EE G5.jpg",
+  hp8:"HP ProBook 640 820 G2.jpg",
+  dell1:"Dell Latitude 5440.jpg",
+  dell2:"Dell 7390.jpg",
+  dell3:"Dell Latitude 3120 x360.jpg",
+  dell4:"Dell 3150.jpg",
+  len1:"Lenovo T450s.jpg",
+  len2:"Lenovo ThinkPad X1 Carbon.jpg",
+  len3:"Lenovo T440s.jpg",
+  // Fallback stock photos
+  hp_s:U+'1496181133206-80ce9b88a853?w=400&q=80&auto=format&fit=crop',
+  dell_s:U+'1588872657578-7efd1f1555ed?w=400&q=80&auto=format&fit=crop',
+  len_s:U+'1602080858428-57174f9431cf?w=400&q=80&auto=format&fit=crop',
+  desk_s:U+'1591370874773-6702e8f12fd8?w=400&q=80&auto=format&fit=crop',
+  acc_s:U+'1609592424305-2eba43e9a3a4?w=400&q=80&auto=format&fit=crop',
+};
+
+function i(k){return imgs[k];}
+
+const products=[
+  // === HP ===
+  {id:1,name:"HP 15",cat:"HP",price:280,img:i('hp7'),badge:"Sale",desc:"Pre-owned HP 15. Reliable everyday laptop, great for students and office work. Good battery life.",stock:3,reviews:44},
+  {id:2,name:"HP Elitebook Folio",cat:"HP",price:200,img:i('hp4'),badge:"New",desc:"Brand new HP Elitebook Folio. Ultra-slim premium design, lightweight and powerful for business use.",stock:4,reviews:31},
+  {id:3,name:"HP Elitebook 745 G6",cat:"HP",price:350,img:i('hp6'),badge:"New",desc:"Brand new HP Elitebook 745 G6. AMD Ryzen processor. Fast, reliable, premium build quality.",stock:2,reviews:19},
+  {id:4,name:"HP Elitebook 840 G5",cat:"HP",price:280,img:i('hp5'),badge:"New",desc:"Brand new HP Elitebook 840 G5. Core i5, 8GB RAM. Fingerprint reader, excellent battery life.",stock:3,reviews:67},
+  {id:5,name:"HP Elitebook 840 G2",cat:"HP",price:180,img:i('hp6'),badge:"Sale",desc:"Pre-owned HP Elitebook 840 G2. Business-grade build quality. Slim and reliable.",stock:5,reviews:52},
+  {id:6,name:"HP MT Mobile Thin Client",cat:"HP",price:200,img:i('hp7'),badge:"New",desc:"Brand new HP MT Mobile Thin Client. Compact, lightweight, ideal for business environments.",stock:4,reviews:22},
+  {id:7,name:"HP ZBook 15 G3",cat:"HP",price:380,img:i('hp3'),badge:"New",desc:"HP ZBook 15 G3 Workstation. Powerful performance for demanding tasks, design and engineering work.",stock:2,reviews:14},
+  {id:8,name:"HP Probook 450 G8",cat:"HP",price:280,img:i('hp8'),badge:"Sale",desc:"Pre-owned HP Probook 450 G8. Business laptop with dedicated graphics, great performance.",stock:3,reviews:38},
+  {id:9,name:"HP Probook 440 G4",cat:"HP",price:250,img:i('hp2'),badge:"Sale",desc:"Brand new HP Probook 440 G4. Reliable business laptop with solid performance and build.",stock:4,reviews:29},
+
+  // === DELL ===
+  {id:20,name:"Dell Latitude 3380",cat:"Dell",price:200,img:i('dell4'),badge:"New",desc:"Brand new Dell Latitude 3380. Reliable business laptop, fast and efficient for everyday tasks.",stock:5,reviews:41},
+  {id:21,name:"Dell Latitude 5440",cat:"Dell",price:400,img:i('dell1'),badge:"New",desc:"Modern Dell Latitude 5440. Latest gen, fast SSD, great battery. Premium business ultrabook.",stock:2,reviews:27},
+  {id:22,name:"Dell Latitude 7390",cat:"Dell",price:280,img:i('dell2'),badge:"Sale",desc:"Dell Latitude 7390. Slim business ultrabook, excellent build quality. Ex-UK refurbished.",stock:3,reviews:55},
+  {id:23,name:"Dell Latitude 3120 x360",cat:"Dell",price:220,img:i('dell3'),badge:"Sale",desc:"2-in-1 convertible Dell Latitude. Touchscreen, compact and perfect for students.",stock:4,reviews:33},
+
+  // === LENOVO ===
+  {id:30,name:"Lenovo ThinkPad T450",cat:"Lenovo",price:200,img:i('len1'),badge:"New",desc:"Brand new Lenovo ThinkPad T450. Core i5 5th Gen. Reliable business laptop, excellent keyboard.",stock:4,reviews:61},
+  {id:31,name:"Lenovo ThinkPad X1 Carbon",cat:"Lenovo",price:190,img:i('len2'),badge:"Sale",desc:"Ultra-light ThinkPad X1 Carbon. Premium business ultrabook, exceptional build quality.",stock:3,reviews:44},
+  {id:32,name:"Lenovo ThinkPad T440s",cat:"Lenovo",price:170,img:i('len3'),badge:"Sale",desc:"Lenovo ThinkPad T440s. Sturdy, reliable, long battery life. Great for students and office work.",stock:5,reviews:78},
+
+  // === DESKTOPS ===
+  {id:40,name:"All-in-One HP Pro24",cat:"Desktop",price:550,img:i('desk_s'),badge:"New",desc:"As New All-in-One Desktop. HP Pro24. Space-saving design, Full HD display built in. Ideal for office or home.",stock:2,reviews:18},
+  {id:41,name:"HP ProOne 400",cat:"Desktop",price:180,img:i('desk_s'),badge:"Sale",desc:"Pre-owned HP ProOne 400 All-in-One Desktop. Compact and reliable office computer.",stock:3,reviews:24},
+
+  // === ACCESSORIES ===
+  {id:50,name:"Laptop Bag",cat:"Accessories",price:15,img:i('acc_s'),badge:"New",desc:"Quality laptop bag. Fits 14–15 inch laptops. Multiple compartments, padded protection.",stock:10,reviews:83},
+  {id:51,name:"Laptop Charger",cat:"Accessories",price:20,img:i('acc_s'),badge:"New",desc:"Universal laptop charger. Compatible with HP, Dell, Lenovo. Fast charging, durable cable.",stock:10,reviews:57},
+  {id:52,name:"USB Flash Drive 32GB",cat:"Accessories",price:8,img:i('acc_s'),badge:"New",desc:"32GB USB 3.0 Flash Drive. Fast transfer speeds. Compact and portable.",stock:20,reviews:112},
+  {id:53,name:"Wireless Mouse",cat:"Accessories",price:12,img:i('acc_s'),badge:"New",desc:"Wireless USB mouse. Ergonomic design, long battery life, plug-and-play. Colour varies.",stock:15,reviews:94},
+];
+
+let cart=[],wishlist=new Set(),cartOpen=false;
+
+function fallbackImg(img){
+  return img.endsWith('.jpg')||img.endsWith('.png')?img:img;
+}
+
+function card(p){
+  const isW=wishlist.has(p.id);
+  const badgeCls=p.badge==='New'?'new':p.badge==='Sale'?'sale':'';
+  const fb=p.img.includes('unsplash')?p.img:(p.img||imgs.hp_s);
+  return`<div class="product-card" onclick="openPDP(${p.id})">
+    <div class="product-img">
+      ${p.badge?`<span class="product-badge ${badgeCls}">${p.badge}</span>`:''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${imgs.hp_s}'"/>
+      <button class="wishlist-btn${isW?' active':''}" onclick="toggleWish(event,${p.id})"><i class="fa fa-heart"></i></button>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-spec">${p.desc.substring(0,60)}…</div>
+      <div class="product-stars"><span class="stars">★★★★★</span><span class="review-count">(${p.reviews})</span></div>
+      <div class="product-bottom">
+        <div class="product-price">$${p.price}</div>
+        <button class="btn-cart" onclick="addToCart(event,${p.id})">Add to cart</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(fn,id){
+  const el=document.getElementById(id);
+  if(el)el.innerHTML=products.filter(fn).map(card).join('')||'<div style="grid-column:1/-1;text-align:center;padding:44px;color:var(--text-muted)">No products found</div>';
+}
+
+function renderAll(){
+  renderGrid(p=>['HP','Dell','Lenovo'].includes(p.cat),'allLaptopsGrid');
+  renderGrid(p=>p.cat==='HP','hpGrid');
+  renderGrid(p=>p.cat==='Dell','dellGrid');
+  renderGrid(p=>p.cat==='Lenovo','lenovoGrid');
+  renderGrid(p=>p.cat==='Desktop','desktopsGrid');
+  renderGrid(p=>p.cat==='Accessories','accessoriesGrid');
+}
+
+const faqs=[
+  {q:"Where are you located?",a:"We're at Margolis Plaza, cnr Speke Avenue and Harare Street, Harare. The only door facing Harare Street next to the main entrance."},
+  {q:"What products do you sell?",a:"We sell laptops, desktops, all-in-one PCs, and accessories from brands like HP, Dell, Lenovo and more. We stock both brand new and quality pre-owned units."},
+  {q:"Do you repair laptops?",a:"Yes! We repair laptops and desktops. Screen replacements, keyboard repairs, motherboard faults, virus removal, slow performance — bring it in or WhatsApp us first."},
+  {q:"What are your business hours?",a:"We're open Monday to Friday, 08:00 to 17:00. WhatsApp us on +263 77 299 3273 for Saturday appointments or urgent queries."},
+  {q:"Do your products come with a warranty?",a:"Yes, all products come with a warranty. Duration depends on the product. We also provide after-sales support — just WhatsApp us if you have any issue."},
+  {q:"What payment methods do you accept?",a:"We accept EcoCash, bank transfers, Visa, Mastercard, ZimSwitch, and cash. Payment is simple and flexible."},
+  {q:"Can you install software on my laptop?",a:"Yes! We install Windows, antivirus software, productivity suites, and any other software you need. We also do OS upgrades and system migrations."},
+  {q:"Do you sell accessories?",a:"Yes — laptop bags, chargers, mice, keyboards, flash drives, headphones and more. Ask us via WhatsApp for current stock."},
+];
+
+function renderFaq(){
+  document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`<div class="faq-item" id="fi${i}"><div class="faq-question" onclick="toggleFaq(${i})"><div class="faq-question-text">${f.q}</div><div class="faq-icon"><i class="fa fa-plus"></i></div></div><div class="faq-answer"><div class="faq-answer-inner">${f.a}</div></div></div>`).join('');
+}
+
+function toggleFaq(i){
+  const el=document.getElementById('fi'+i);
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(e=>{e.classList.remove('open');e.querySelector('.faq-icon i').className='fa fa-plus';});
+  if(!wasOpen){el.classList.add('open');el.querySelector('.faq-icon i').className='fa fa-times';}
+}
+
+function toggleWish(e,id){
+  e.stopPropagation();
+  if(wishlist.has(id))wishlist.delete(id);else wishlist.add(id);
+  renderAll();
+  showToast(wishlist.has(id)?'Added to wishlist':'Removed from wishlist');
+}
+
+function addToCart(e,id){
+  e.stopPropagation();
+  const p=products.find(x=>x.id===id),ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updateCartUI();
+  showToast(`${p.name} added to cart`);
+}
+
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartUI();}
+
+function changeQty(id,d){
+  const i=cart.find(x=>x.id===id);
+  if(!i)return;
+  i.qty+=d;
+  if(i.qty<=0)removeFromCart(id);else updateCartUI();
+}
+
+function updateCartUI(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=total;
+  const empty=!cart.length;
+  document.getElementById('cartEmpty').style.display=empty?'block':'none';
+  document.getElementById('cartFooter').style.display=empty?'none':'block';
+  if(!empty){
+    document.getElementById('cartTotal').textContent='$'+cart.reduce((s,i)=>s+(i.price*i.qty),0).toFixed(2);
+    document.getElementById('cartItems').innerHTML=`<div class="cart-empty" id="cartEmpty" style="display:none"></div>`+cart.map(i=>`<div class="cart-item"><img class="cart-item-img" src="${i.img}" alt="${i.name}" onerror="this.src='${imgs.hp_s}'"/><div class="cart-item-info"><h4>${i.name}</h4><div class="cart-item-price">$${(i.price*i.qty).toFixed(2)}</div><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button><span class="qty-num">${i.qty}</span><button class="qty-btn" onclick="changeQty(${i.id},1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(${i.id})"><i class="fa fa-trash"></i></button></div>`).join('');
+  }
+}
+
+function toggleCart(){
+  cartOpen=!cartOpen;
+  document.getElementById('cartDrawer').classList.toggle('open',cartOpen);
+  document.getElementById('cartOverlay').classList.toggle('open',cartOpen);
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function checkout(){
+  if(!cart.length){showToast('Cart is empty!');return;}
+  const msg=`Hi Wilmac IT Solutions! I'd like to order:\n${cart.map(i=>`• ${i.name} x${i.qty} = $${(i.price*i.qty).toFixed(2)}`).join('\n')}\n\nTotal: $${cart.reduce((s,i)=>s+(i.price*i.qty),0).toFixed(2)}`;
+  window.open(`https://wa.me/263772993273?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+let pdpQty=1;
+function openPDP(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  pdpQty=1;
+  document.getElementById('pdpBreadCat').textContent=p.cat;
+  document.getElementById('pdpBreadName').textContent=p.name;
+  document.getElementById('pdpMainImg').src=p.img;
+  document.getElementById('pdpInfo').innerHTML=`
+    <div class="pdp-badge">${p.badge||'In Stock'}</div>
+    <h1 class="pdp-name">${p.name}</h1>
+    <div class="pdp-stars-row"><span class="stars" style="font-size:15px">★★★★★</span>&nbsp;4.9 &nbsp;|&nbsp; ${p.reviews} reviews</div>
+    <div class="pdp-price-row"><div class="pdp-price">$${p.price}</div></div>
+    <div class="pdp-monthly">WhatsApp us to order · Based in Harare</div>
+    <div class="pdp-desc">${p.desc}</div>
+    <div class="pdp-stock-note"><i class="fa fa-fire"></i> Only ${p.stock} units left</div>
+    <div class="pdp-qty-row"><div class="pdp-label" style="margin:0">Quantity</div><div class="pdp-qty-ctrl"><button class="qty-btn" onclick="pdpQtyChange(-1)">−</button><span class="qty-num" id="pdpQtyNum" style="font-size:14.5px;font-weight:700;min-width:34px;text-align:center;border-left:1px solid var(--border);border-right:1px solid var(--border);height:38px;display:flex;align-items:center;justify-content:center;padding:0 7px">1</span><button class="qty-btn" onclick="pdpQtyChange(1)">+</button></div></div>
+    <div class="pdp-btns"><button class="pdp-btn-buy" onclick="pdpBuy(${p.id})"><i class="fa-brands fa-whatsapp"></i> Buy via WhatsApp</button><button class="pdp-btn-cart" onclick="pdpCart(${p.id})">Add to Cart</button></div>
+    <div class="pdp-delivery">
+      <div class="pdp-delivery-item"><i class="fa fa-location-dot"></i><div><h5>Pickup Available</h5><p>Visit us at Margolis Plaza, Harare — no waiting, take it home same day</p></div></div>
+      <div class="pdp-delivery-item"><i class="fa fa-rotate-left"></i><div><h5>Easy Returns</h5><p>7-day return policy. Contact us via WhatsApp to arrange</p></div></div>
+      <div class="pdp-delivery-item"><i class="fa fa-shield-halved"></i><div><h5>Warranty Included</h5><p>All products come with warranty and after-sales support</p></div></div>
+    </div>`;
+  const rel=products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  document.getElementById('pdpRelated').innerHTML=rel.length?`<h3>You May Also Like</h3><div class="pdp-related-grid">${rel.map(card).join('')}</div>`:'';
+  document.getElementById('pdpPage').classList.add('open');
+  document.getElementById('pdpPage').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function closePDP(){document.getElementById('pdpPage').classList.remove('open');document.body.style.overflow='';}
+function pdpQtyChange(d){pdpQty=Math.max(1,pdpQty+d);const el=document.getElementById('pdpQtyNum');if(el)el.textContent=pdpQty;}
+function pdpCart(id){const p=products.find(x=>x.id===id),ex=cart.find(x=>x.id===id);if(ex)ex.qty+=pdpQty;else cart.push({...p,qty:pdpQty});updateCartUI();showToast(`${p.name} added to cart`);closePDP();setTimeout(()=>toggleCart(),350);}
+function pdpBuy(id){const p=products.find(x=>x.id===id);const msg=`Hi Wilmac IT Solutions! I want to order: ${p.name} x${pdpQty} = $${(p.price*pdpQty).toFixed(2)}`;window.open(`https://wa.me/263772993273?text=${encodeURIComponent(msg)}`,'_blank');}
+
+function handleSearch(e){
+  const q=e.target.value.toLowerCase().trim();
+  const sec=document.getElementById('section-all');
+  if(!q){sec.style.display='none';return;}
+  const f=products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+  document.getElementById('allGrid').innerHTML=f.length?f.map(card).join(''):`<div style="grid-column:1/-1;text-align:center;padding:44px;color:var(--text-muted)"><i class="fa fa-search" style="font-size:36px;display:block;margin-bottom:12px"></i><p>No results for "${e.target.value}"</p></div>`;
+  sec.style.display='block';
+  scrollToId('section-all');
+}
+function clearSearch(){document.getElementById('searchInput').value='';document.getElementById('section-all').style.display='none';}
+
+function toggleMob(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('overlay').classList.toggle('open');}
+function closeMob(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function scrollToId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePDP();if(cartOpen)toggleCart();}});
+
+renderAll();
+renderFaq();
+</script>
+</body>
+</html>
